@@ -23,7 +23,8 @@ in
   # system prompt (line 1 persona + the hashline edit tool text). A per-model template
   # (line 1 reworded) plus the `replace` edit variant avoid both; other models are untouched.
   # Template is a snapshot of omp's system-prompt.md; refresh it when upgrading omp.
-  home.file.".omp/agent/prompts/antigravity-cli.md".source = ../../data/omp/antigravity-system-prompt.md;
+  home.file.".omp/agent/prompts/antigravity-cli.md".source =
+    ../../data/omp/antigravity-system-prompt.md;
   sops = lib.mkIf systemSettings.sops.enable {
     secrets = {
       openrouter_api_key = { };
@@ -74,24 +75,25 @@ in
       let
         baseConfig = pkgs.writeText "omp-config.yml" ''
           modelRoles:
-            default: opencode-go/deepseek-v4.1-flash:high
-            slow: kimi-code/k3.1-pro:high
-            commit: opencode-go/hy3:low
-            plan: kimi-code/k3.1-pro:high
-            smol: google-antigravity/gemini-3.8-flash:medium
-            advisor: opencode-go/claude-haiku-5-5:high
+            default: antigravity-cli/gemini-4-hydrogen:medium
+            slow: antigravity-cli/gemini-4-neon:medium
+            commit: antigravity-cli/gemini-4-hydrogen:low
+            plan: antigravity-cli/gemini-4-neon:medium
+            smol: antigravity-cli/gemini-4-hydrogen:low
+            advisor: anthropic/claude-sonnet-5-5:medium
             web: google/gemini-2.5-flash
-            task: google-antigravity/gemini-3.8-flash:high
-            tiny: opencode-go/hy3:minimal
-            vision: opencode-go/qwen3.8-flash:medium
+            task: antigravity-cli/gemini-4-hydrogen:medium
+            tiny: antigravity-cli/gemini-4-hydrogen:low
+            vision: antigravity-cli/gemini-4-hydrogen:low
+            memory: antigravity-cli/gemini-4-hydrogen:low
           symbolPreset: nerd
           composer:
             shape: pi
           theme:
             dark: everforest-warm
-          setupVersion: 2
+          setupVersion: 3
           secrets:
-            enabled: true
+            enabled: on
           bashInterceptor:
             enabled: true
           bash:
@@ -157,6 +159,53 @@ in
               "antigravity-cli/": replace
           dev:
             autoqaConsent: granted
+          modelPresets:
+            claude:
+              modelRoles:
+                default: anthropic/claude-sonnet-5-5:medium
+                slow: anthropic/claude-opus-5-5:medium
+                commit: anthropic/claude-haiku-5-5:low
+                plan: anthropic/claude-opus-5-5:medium
+                smol: opencode-go/qwen3.8-flash:medium
+                advisor: antigravity-cli/gemini-4-neon:low
+                web: google/gemini-2.5-flash
+                task: antigravity-cli/gemini-4-hydrogen:medium
+                tiny: anthropic/claude-haiku-5-5:low
+                vision: anthropic/claude-sonnet-5-5:low
+                memory: antigravity-cli/gemini-4-hydrogen:low
+              defaultThinkingLevel: high
+            gpt:
+              modelRoles:
+                default: openai-codex/gpt-6.1-terra:medium
+                slow: openai-codex/gpt-6.2-sol:medium
+                commit: opencode-go/claude-haiku-5-5:low
+                plan: openai-codex/gpt-6.2-sol:medium
+                smol: opencode-go/qwen3.8-flash:medium
+                advisor: antigravity-cli/gemini-4-neon:low
+                web: google/gemini-2.5-flash
+                task: antigravity-cli/gemini-4-hydrogen:medium
+                tiny: opencode-go/claude-haiku-5-5:low
+                vision: openai-codex/gpt-6.1-terra:low
+                memory: antigravity-cli/gemini-4-hydrogen:low
+              defaultThinkingLevel: high
+            gemini:
+              modelRoles:
+                default: antigravity-cli/gemini-4-hydrogen:medium
+                slow: antigravity-cli/gemini-4-neon:medium
+                commit: antigravity-cli/gemini-4-hydrogen:low
+                plan: antigravity-cli/gemini-4-neon:medium
+                smol: antigravity-cli/gemini-4-hydrogen:low
+                advisor: anthropic/claude-sonnet-5-5:medium
+                web: google/gemini-2.5-flash
+                task: antigravity-cli/gemini-4-hydrogen:medium
+                tiny: antigravity-cli/gemini-4-hydrogen:low
+                vision: antigravity-cli/gemini-4-hydrogen:low
+                memory: antigravity-cli/gemini-4-hydrogen:low
+              defaultThinkingLevel: high
+          memory:
+            backend: mnemopi
+          mnemopi:
+            embeddingVariant: multilingual
         '';
       in
       ''
