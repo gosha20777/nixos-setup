@@ -18,6 +18,12 @@ in
   # Everforest Warm theme for oh-my-pi
   home.file.".omp/agent/themes/everforest-warm.json".text = builtins.toJSON theme.omp;
   xdg.configFile."omp/agent/themes/everforest-warm.json".text = builtins.toJSON theme.omp;
+
+  # antigravity-cli: Google's backend answers 429 RESOURCE_EXHAUSTED to omp's stock
+  # system prompt (line 1 persona + the hashline edit tool text). A per-model template
+  # (line 1 reworded) plus the `replace` edit variant avoid both; other models are untouched.
+  # Template is a snapshot of omp's system-prompt.md; refresh it when upgrading omp.
+  home.file.".omp/agent/prompts/antigravity-cli.md".source = ../../data/omp/antigravity-system-prompt.md;
   sops = lib.mkIf systemSettings.sops.enable {
     secrets = {
       openrouter_api_key = { };
@@ -144,6 +150,11 @@ in
                 - web/ecosia
                 - web/mojeek
                 - web/public
+          systemPromptTemplates:
+            "antigravity-cli/": ~/.omp/agent/prompts/antigravity-cli.md
+          edit:
+            modelVariants:
+              "antigravity-cli/": replace
           dev:
             autoqaConsent: granted
         '';
