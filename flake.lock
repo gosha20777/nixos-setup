@@ -341,11 +341,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796628658,
-        "narHash": "sha256-+KQ/MSBN6BofdypKX16zwDxGH1lmdyks4XBzrvyU9qk=",
+        "lastModified": 1797233767,
+        "narHash": "sha256-+nZCnttOIJMLgFcePcUWFehkPJe/J0IX1s05no74bQo=",
         "owner": "gosha20777",
         "repo": "omp-bin-flake",
-        "rev": "f6d717d4535609e0c38ba1a6d6ead9c428c69898",
+        "rev": "4e63b1cbb4ad58f753488ad6ae982ff62ab9566f",
         "type": "github"
       },
       "original": {
